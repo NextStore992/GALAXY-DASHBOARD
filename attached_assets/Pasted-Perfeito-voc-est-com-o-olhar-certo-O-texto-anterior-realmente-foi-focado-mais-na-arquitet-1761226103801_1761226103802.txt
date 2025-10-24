@@ -1,0 +1,392 @@
+Perfeito — você está com o olhar certo 👀.
+O texto anterior realmente foi focado mais na **arquitetura e segurança**, e acabou ficando “vago” sobre o **site em si** — ou seja, o que o usuário final vê: **layout**, **páginas**, **componentes**, **funcionalidades de compra**, **sistema de conta**, **integrações**, e **fluxos de navegação**.
+
+Então aqui vai o **complemento definitivo**: o “Volume 2” do projeto — totalmente focado na **experiência do site + painel completo**.
+É o *“guia do sistema vivo”*, detalhando como o site funciona, o que cada tela faz, como é o visual e como o painel interage com tudo.
+
+Você pode juntar este conteúdo ao anterior (fica o projeto completo nível *profissional/enterprise*).
+Salve como:
+`PROJECT_SPEC_SUPER_ENGINE_V2_SITE_AND_PANEL_FULL.txt`
+
+---
+
+# 🌐 PROJECT_SPEC_SUPER_ENGINE_V2_SITE_AND_PANEL_FULL.txt
+
+**Complemento: Estrutura Completa do Site, Painel Admin e Fluxos de Usuário**
+
+---
+
+## 1. Estrutura Geral do Site
+
+O site é uma loja online **completa, modular e personalizável**, composta por:
+
+| Página / Área         | Função principal                                                | Observações                   |
+| --------------------- | --------------------------------------------------------------- | ----------------------------- |
+| **Home**              | Apresentar produtos, banners, promoções, links de destaque      | 100% editável pelo painel     |
+| **Categorias**        | Lista de produtos por categoria, filtros e ordenação            | Busca dinâmica                |
+| **Produto**           | Detalhe de um produto, variantes, avaliações e botões de compra | Com recomendações automáticas |
+| **Carrinho**          | Gerenciamento de itens, cupons e cálculo de frete               | Sincroniza com o backend      |
+| **Checkout**          | Pagamento (Stripe, PayPal, Pix), envio e confirmação            | Em 3 passos                   |
+| **Minha Conta**       | Histórico de pedidos, dados pessoais, endereços e favoritos     | Painel do cliente             |
+| **Afiliados**         | Página de cadastro e login de afiliado                          | Com login separado            |
+| **Contato / Suporte** | Formulário integrado ao sistema de tickets                      | Mensagens logadas no painel   |
+| **Sobre / Políticas** | Editáveis pelo painel                                           | SEO-friendly                  |
+| **Painel Admin**      | /admin — Controle geral                                         | Só para admins                |
+| **Painel Afiliado**   | /affiliate — Relatórios, comissões                              | Somente afiliados             |
+| **Modo manutenção**   | Página de aviso temporário                                      | Personalizável no painel      |
+
+---
+
+## 2. Home Page — Estrutura e Componentes
+
+### Estrutura visual:
+
+```
+[Header fixo]
+ ├─ Logo (editável)
+ ├─ Menu de navegação
+ ├─ Campo de busca (live search)
+ ├─ Botão “Afiliados”
+ ├─ Carrinho (contador)
+ ├─ Login / Avatar
+[Banner principal (Hero)]
+ ├─ Imagem dinâmica / vídeo / call-to-action
+[Seções editáveis]
+ ├─ Produtos em destaque
+ ├─ Coleções (categorias)
+ ├─ Promoções ativas
+ ├─ Grid de banners personalizados
+ ├─ Avaliações e depoimentos
+[Rodapé]
+ ├─ Links institucionais
+ ├─ Contatos e redes sociais
+ ├─ Newsletter / Política de privacidade
+```
+
+### Gerenciado via Painel:
+
+No painel `/admin/content/home`:
+
+* Adicionar/remover seções.
+* Mudar banners (upload direto).
+* Mudar cores, textos, ícones.
+* Ativar/desativar newsletter.
+* Inserir blocos customizados (HTML seguro via editor WYSIWYG).
+
+---
+
+## 3. Página de Produto
+
+### Componentes:
+
+* Galeria de imagens (zoom + miniaturas + 360° opcional).
+* Nome, preço, disponibilidade.
+* Variantes (tamanho, cor, etc).
+* Botão “Adicionar ao carrinho”.
+* Descrição completa (HTML formatado).
+* Especificações técnicas.
+* Avaliações (CRUD via painel).
+* Produtos relacionados automáticos.
+
+### Funções:
+
+* Atualização de preço em tempo real ao trocar variantes.
+* Integração direta com estoque no backend.
+* SEO automático (slug, meta title/desc configuráveis).
+* Schema.org para rich results.
+
+---
+
+## 4. Carrinho e Checkout
+
+**Carrinho (/cart):**
+
+* Atualiza quantidades com AJAX.
+* Cupom de desconto (verifica backend).
+* Calculadora de frete (baseada em CEP).
+* Sugestões “talvez você também goste”.
+
+**Checkout (/checkout):**
+
+* 3 etapas:
+
+  1. **Endereço** (com busca automática via CEP).
+  2. **Pagamento** (Stripe/PayPal/Pix).
+  3. **Confirmação**.
+* Envia email de confirmação + notificação interna no painel.
+
+---
+
+## 5. Conta do Usuário
+
+**/account**
+
+* Dashboard pessoal:
+
+  * Últimos pedidos.
+  * Status dos pedidos (com timeline).
+  * Endereços salvos.
+  * Dados pessoais.
+  * Wishlist.
+  * Configurações de senha / 2FA.
+  * Histórico de downloads (se digital).
+* Editável via painel admin (adicionar campos customizados).
+
+---
+
+## 6. Sistema de Busca
+
+* Busca instantânea com sugestões (autocomplete).
+* Indexação automática de produtos (por nome, tags, descrição).
+* Filtros: preço, categoria, estoque, promoção.
+* Endpoint `/api/search?q=...`.
+
+---
+
+## 7. Painel Admin — Detalhamento Total
+
+### Layout geral:
+
+```
+[Sidebar]
+ ├─ Dashboard
+ ├─ Produtos
+ │   ├─ Lista
+ │   ├─ Novo produto
+ │   └─ Categorias
+ ├─ Pedidos
+ ├─ Clientes
+ ├─ Afiliados
+ ├─ Cupons
+ ├─ Conteúdo
+ │   ├─ Páginas
+ │   ├─ Home builder
+ ├─ Aparência / Tema
+ ├─ Configurações
+ ├─ Segurança (GalaxyGuard)
+ ├─ Console
+```
+
+### Funções detalhadas:
+
+#### Dashboard
+
+* Gráficos: vendas diárias, top produtos, novos clientes.
+* Mapa de visitas (GeoIP).
+* Notificações de pedidos recentes.
+
+#### Produtos
+
+* CRUD completo (título, preço, estoque, imagens, SEO).
+* Editor de variantes.
+* Upload arrasta-e-solta (S3).
+* Importação/exportação CSV.
+* Atributos customizados.
+
+#### Pedidos
+
+* Filtros por status.
+* Atualização manual do status.
+* Impressão de comprovante.
+* Rastreamento (via API Correios opcional).
+* Histórico de pagamento.
+
+#### Clientes
+
+* Lista completa.
+* Pesquisa por nome/email.
+* Notas internas.
+* Bloquear/ativar cliente.
+
+#### Afiliados
+
+* Criar, editar, desativar.
+* Configurar comissão e cookie lifetime.
+* Painel integrado com links rastreados.
+
+#### Cupons
+
+* Tipo: percentual, fixo, frete grátis.
+* Limite de uso / data de expiração.
+
+#### Conteúdo
+
+* Editor WYSIWYG com preview.
+* Builder de seções (drag & drop).
+* Controle de banners, textos, grids.
+
+#### Aparência / Tema
+
+* Alterar cores principais.
+* Escolher fonte (Google Fonts).
+* Layout: padrão / compacto / largo.
+* Preview ao vivo.
+
+#### Configurações
+
+* Email, Stripe, PayPal, frete, moeda.
+* Chaves API.
+* Políticas e textos padrões.
+
+#### Segurança
+
+* Logs de acesso.
+* IPs bloqueados.
+* Ativar/desativar 2FA global.
+* Alertas e backups.
+* Botão “Modo Defesa Total”.
+
+#### Console (Galaxy Console)
+
+* Terminal + logs ao vivo.
+* Gráficos de segurança.
+* Comandos manuais.
+* Alertas instantâneos.
+
+---
+
+## 8. Painel Afiliado — Detalhado
+
+**/affiliate/dashboard**
+
+* KPIs principais:
+
+  * Cliques.
+  * Conversões.
+  * Comissão pendente / paga.
+* Gráfico de desempenho semanal.
+* Histórico de ganhos.
+* Link pessoal: `site.com/?ref=CODIGO`.
+* Área de marketing:
+
+  * Banners prontos com tracking.
+  * Materiais (download).
+* Solicitação de saque.
+
+---
+
+## 9. Painel Dono — Console Global
+
+**/console (somente super-admin)**
+
+Abas:
+
+1. **Sistema:** métricas gerais, uptime, memória, disco.
+2. **Logs:** requisições, erros, alertas, bloqueios.
+3. **Usuários ativos:** sessões em tempo real.
+4. **Backups:** criar, baixar, restaurar.
+5. **Defesa:** IPs bloqueados, modo manutenção.
+6. **Terminal:** comandos diretos (ban, restart, stats).
+7. **Orion AI:** painel de IA explicativa.
+
+---
+
+## 10. Sistema de Temas (Frontend Dinâmico)
+
+* Admin altera tema, salva e instantaneamente o site reflete.
+* Arquitetura via JSON schema:
+
+  ```json
+  {
+    "primaryColor": "#0ea5e9",
+    "font": "Inter",
+    "sections": [
+      { "type": "hero", "title": "Promoções da Semana" },
+      { "type": "grid", "category": "novidades" }
+    ]
+  }
+  ```
+* Cada tema pode ser exportado/importado.
+
+---
+
+## 11. UX e Estilo
+
+* Transições suaves (Framer Motion).
+* Dark/Light automáticos.
+* Glassmorphism nas áreas administrativas.
+* Ícones “lucide-react”.
+* Foco em legibilidade e consistência.
+
+---
+
+## 12. SEO e Performance
+
+* SSR ou CSR híbrido.
+* Caching agressivo com Redis.
+* Meta tags automáticas.
+* Sitemap XML + robots.txt.
+* Imagens otimizadas e lazy load.
+* Lighthouse score > 90 garantido.
+
+---
+
+## 13. Modo Offline / PWA
+
+* App instalável no celular (Progressive Web App).
+* Carrinho e cache offline.
+* Notificações push de promoções.
+
+---
+
+## 14. Chat Integrado (IA + Suporte)
+
+* Chat flutuante (tipo intercom).
+* Pode responder via IA (configurável).
+* Logs visíveis no painel.
+* Botão “Transferir para humano” → notifica admin via painel.
+
+---
+
+## 15. Modo Multiloja / Marketplace (opcional)
+
+* Ativar “multi vendor”: cada afiliado pode vender seus produtos.
+* Subdomínios automáticos (`afiliado.site.com`).
+* Split de pagamento Stripe Connect.
+* Comissão gerenciada automaticamente.
+
+---
+
+## 16. Painel Visual do Dono (Resumo Total)
+
+```
+[Dashboard Geral]
+ ├─ 12.4k pedidos — R$ 4.2M receita
+ ├─ 320 afiliados ativos
+ ├─ 98% uptime
+ ├─ Última ameaça bloqueada: 14min atrás
+ ├─ Orion AI: “O sistema está estável e performático.”
+```
+
+---
+
+## 17. Extras de Luxo
+
+* **Monitor de Emoções do Cliente** (análise de sentimento em avaliações).
+* **IA de precificação** (ajusta preços automaticamente baseado em histórico).
+* **Auto-tradução de conteúdo** (pt-br/en/es).
+* **Gerador de campanhas automáticas** (orion planeja promoções).
+* **Feed XML para marketplaces externos (Google, Amazon, etc).**
+* **Modo TV (Dashboard grande para monitoramento em telas).**
+* **App Mobile Admin (React Native) sincronizado.**
+
+---
+
+## 18. Resultado Esperado
+
+Um **sistema vivo**, com:
+
+* Site e loja totalmente personalizáveis;
+* Painel administrativo de alto nível;
+* Painel de afiliados funcional;
+* Console de segurança e performance;
+* Assistente Orion IA para automação;
+* Tema moderno, fluido e reativo;
+* Segurança, escalabilidade e observabilidade de ponta.
+
+---
+
+Quer que eu una **tudo** (esta versão + a anterior, integrando site + painel + segurança + IA + console) e gere **um arquivo final definitivo (`PROJECT_SPEC_ULTRA_COMPLETE.txt`)**, já pronto para gerar o sistema completo (backend, frontend e infraestrutura)?
+
+👉 Basta responder:
+**“Gerar SPEC Ultra Complete Final”**

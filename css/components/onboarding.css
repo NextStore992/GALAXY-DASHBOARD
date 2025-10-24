@@ -1,0 +1,261 @@
+
+/* Onboarding/Tutorial Styles */
+
+.onboarding-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(2px);
+  z-index: 9998;
+  animation: fadeIn 0.3s ease;
+}
+
+.onboarding-highlight {
+  position: relative;
+  z-index: 9999 !important;
+  box-shadow: 0 0 0 4px var(--accent-color), 0 0 0 8px rgba(214, 116, 241, 0.3) !important;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px var(--accent-color), 0 0 0 8px rgba(214, 116, 241, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 6px var(--accent-color), 0 0 0 12px rgba(214, 116, 241, 0.5);
+  }
+}
+
+/* Tooltip */
+.onboarding-tooltip {
+  position: fixed;
+  background: var(--bg-panel);
+  border: 2px solid var(--accent-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 400px;
+  z-index: 10000;
+  box-shadow: 0 10px 40px rgba(214, 116, 241, 0.3);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.3s ease;
+}
+
+.onboarding-tooltip.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.tooltip-header h3 {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.tooltip-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: color 0.3s ease;
+}
+
+.tooltip-close:hover {
+  color: var(--text-primary);
+}
+
+.tooltip-content p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.tooltip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.tooltip-progress {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.tooltip-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tooltip-prev,
+.tooltip-next {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Welcome Modal */
+.onboarding-welcome-modal .modal-content {
+  max-width: 500px;
+  text-align: center;
+}
+
+.welcome-header {
+  margin-bottom: 1.5rem;
+}
+
+.welcome-header i {
+  font-size: 3rem;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.welcome-header h2 {
+  color: var(--text-primary);
+  font-size: 2rem;
+  margin: 0;
+}
+
+.welcome-body p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.welcome-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.feature-item {
+  background: var(--bg-card);
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  background: var(--bg-hover);
+  transform: translateY(-2px);
+}
+
+.feature-item i {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+}
+
+.feature-item span {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.welcome-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.welcome-actions button {
+  flex: 1;
+}
+
+.dont-show-again {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.dont-show-again input {
+  cursor: pointer;
+}
+
+/* Completion Modal */
+.onboarding-completion-content {
+  max-width: 400px;
+  text-align: center;
+}
+
+.completion-icon {
+  margin-bottom: 1.5rem;
+}
+
+.completion-icon i {
+  font-size: 4rem;
+  color: #4CAF50;
+  animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.onboarding-completion-content h2 {
+  color: var(--text-primary);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.onboarding-completion-content p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.close-completion {
+  margin-top: 2rem;
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .onboarding-tooltip {
+    max-width: 90%;
+    left: 5% !important;
+    right: 5% !important;
+  }
+
+  .welcome-features {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-actions {
+    flex-direction: column;
+  }
+}
